@@ -1,0 +1,40 @@
+<section class="facPanel" id="facPanel" hidden aria-label="Facilitator timer">
+<div class="facHead"><b>⏱ Facilitator mode</b><span class="facMini" id="facMini">00:00</span>
+<button class="facIcon" id="facPresentBtn" type="button" title="Presenter view for screen sharing" aria-label="Open presenter view">⛶</button>
+<button class="facIcon" id="facMinBtn" type="button" title="Minimize" aria-label="Minimize facilitator panel">–</button>
+<button class="facIcon" id="facCloseBtn" type="button" title="Close facilitator mode (timer keeps its place)" aria-label="Close facilitator mode">✕</button></div>
+<div class="facBody">
+<div class="facAgenda"><label for="facAgendaSel" class="facTimeLabel">Agenda</label><select id="facAgendaSel"><option value="35">35-minute exercise</option><option value="60">60-minute working session</option></select></div>
+<div class="facClock"><span class="facTime" id="facTime">00:00</span><span class="facTimeLabel" id="facTimeLabel">left in segment</span></div>
+<div class="facTotal" id="facTotal">Elapsed 0:00 of 35:00</div>
+<div class="facBar" id="facBar"><i id="facBarFill"></i></div>
+<div class="facSeg" aria-live="polite"><div class="facSegTitle" id="facSegTitle"></div><div class="facSegMeta" id="facSegMeta"></div><div class="facOut" id="facSegOut"></div><ul id="facSegPrompts"></ul><div class="facNext" id="facSegNext"></div></div>
+<div class="facControls">
+<button class="btn purple facStart" id="facStartBtn" type="button">▶ Start</button>
+<button class="btn" id="facPrevBtn" type="button" title="Jump to the previous segment">⏮ Prev</button>
+<button class="btn" id="facNextBtn" type="button" title="Jump to the next segment">Next ⏭</button>
+<button class="btn" id="facMoreBtn" type="button" title="Give the room one more minute">+1 min</button>
+<button class="btn" id="facLessBtn" type="button" title="Move the clock ahead one minute">−1 min</button>
+<button class="btn" id="facResetBtn" type="button" style="grid-column:span 2">↺ Reset</button>
+</div>
+<div class="facOpts"><label><input type="checkbox" id="facFollow" checked> Move the app to each segment's section</label><label><input type="checkbox" id="facSound" checked> Chime at 1 minute left and at segment end</label></div>
+<div class="facLinks"><button class="btn purple" id="facQCBtn" type="button">✓ Final quality check</button><button class="btn" id="facGuideBtn" type="button">Facilitator guide &amp; debrief</button></div>
+</div></section>
+<div class="facPresent" id="facPresent" hidden role="dialog" aria-modal="true" aria-label="Presenter view">
+<div class="facPTop"><span id="facPAgenda">35-minute exercise</span><span><button class="btn" id="facPStart" type="button">▶ Start</button> <button class="btn" id="facPNext" type="button">Next ⏭</button> <button class="btn" id="facPClose" type="button">Exit presenter view</button></span></div>
+<div class="facPMain"><div><div class="facPTime" id="facPTime">00:00</div><div class="facPSegTitle" id="facPSegTitle"></div><div class="facPMeta" id="facPMeta"></div><div class="facPOut" id="facPOut"></div></div>
+<div class="facPPrompts"><h3>Ask the room</h3><ul id="facPPrompts"></ul></div></div>
+<div class="facPBar" id="facPBar"><i id="facPBarFill"></i></div>
+<div class="facPFoot"><span id="facPTotal"></span><span id="facPNextSeg"></span></div>
+</div>
+<div class="modal facQC" id="facQC" role="dialog" aria-modal="true" aria-labelledby="facQCTitle"><div class="modalbox">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h1 id="facQCTitle" style="margin:0">Final 2-minute quality check</h1><p style="margin:4px 0 0">Would a new recovery lead know what to do next?</p></div><button class="btn purple" id="facQCClose" type="button">Close</button></div>
+<div class="facQCList" id="facQCList"></div>
+<div class="facQCGate"><b>Quality gate:</b> Can someone unfamiliar with the situation identify what happened, why it matters, who acts next, what decision is needed, when it is due, and how recovery will be demonstrated?</div>
+<p class="hint" style="margin-top:10px">Tags show whether the open playbook has data for each item. Data present is not the same as quality: tick an item only when it holds up. Ticks are saved in this browser.</p>
+<div class="actions" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="facQCScore" id="facQCScore"></span><span style="flex:1"></span><button class="btn" id="facQCReset" type="button">Clear ticks</button><button class="btn" id="facQCPreview" type="button">Preview playbook</button><button class="btn purple" onclick="exportDocx()" type="button">Export DOCX</button><button class="btn purple" onclick="printReport()" type="button">Export PDF</button></div>
+</div></div>
+<div class="modal pvModal" id="pvModal" role="dialog" aria-modal="true" aria-labelledby="pvTitle"><div class="modalbox">
+<div class="pvHead"><div><h1 id="pvTitle" style="margin:0">Preview</h1><p class="hint" id="pvSub" style="margin:2px 0 0"></p></div><span class="pvTabs" id="pvTabs"><button class="btn" type="button" data-pv="pdf">PDF</button><button class="btn" type="button" data-pv="compare">Comparison</button></span><span class="pvActs"><button class="btn purple" id="pvGo" type="button">Export</button><button class="btn" id="pvClose" type="button">Close</button></span></div>
+<div class="pvStage"><div class="pvPage" id="pvPage"></div></div>
+</div></div>

@@ -1,0 +1,13 @@
+/* Tour highlight box around the whole area */
+.tourTarget{outline:none!important;box-shadow:none!important}
+.tourHighlight{position:fixed;z-index:9990;pointer-events:none;border:3px solid #e5b44b;border-radius:12px;box-shadow:0 0 0 4px #e5b44b44,0 0 24px #e5b44b66;transition:top .25s,left .25s,width .25s,height .25s}
+.tourHighlight[hidden]{display:none}
+/* Field help icons */
+.infoIcon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;min-width:18px;min-height:18px!important;padding:0;margin-left:6px;vertical-align:middle;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:var(--violet);font:italic 700 12px/1 Georgia,serif;cursor:help;opacity:.85;position:relative}
+.infoIcon::before{content:"i"}
+.infoIcon::after{content:"";position:absolute;inset:-13px}
+.infoIcon:hover,.infoIcon:focus-visible{opacity:1;background:var(--lav)}
+th .infoIcon{color:inherit}
+.infoTip{position:fixed;z-index:10050;background:#241a3d;color:#fff;font-size:13px;line-height:1.45;padding:9px 12px;border-radius:8px;box-shadow:0 8px 24px #0004;pointer-events:none}
+.infoTip[hidden]{display:none}
+@media print{.infoIcon,.infoTip,.tourHighlight{display:none!important}}
